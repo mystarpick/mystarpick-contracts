@@ -130,6 +130,12 @@ MetaMask and a little GIWA Sepolia test ETH for gas (see the
 What `GTT` is and what your wallet asks you to approve is explained in
 [Wallet payment](#wallet-payment-votingrightsgateway).
 
+The five card packages in the demo contest are in test mode too. The payment page is a
+payment sandbox, so no real money is charged. Before the payment page opens, the
+service shows a test card to use: number `4035 5010 0000 0008`, any future expiry date,
+any 3 digit CVC and any name. Real cards are declined there. The votes you buy this way
+are cast for the candidate automatically, the same as with the wallet.
+
 The demo contest holds sample data for product demos, so use a real contest
 ([step 3](#3-recount-a-real-contest)) when you compare site counts with chain counts.
 
