@@ -111,9 +111,9 @@ We keep a demo contest open for reviewers until 2026-12-31:
    **Voting History**. Click the **TXID** of your vote.
 4. The GIWA explorer opens and shows your vote as a transaction.
 
-Each demo account has 10 votes for this contest. If one has none left, use another
-one. You can also make your own account with an email address. No phone check is
-needed, and a new account gets 3 free votes a day.
+Every account gets 10 free votes a day in this contest. If a demo account has none
+left today, use another one. You can also make your own account with an email address.
+No phone check is needed.
 
 ### 5. Pay for votes with a wallet
 
