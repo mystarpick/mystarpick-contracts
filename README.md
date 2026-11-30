@@ -123,7 +123,8 @@ MetaMask and a little GIWA Sepolia test ETH for gas (see the
 
 1. Press **Vote** on a candidate page and then **Buy picks**.
 2. The six cells are one choice. The first five are card packages priced in US
-   dollars. Select the last one, **GIWA Wallet**: 10 votes for 2 `GTT`.
+   dollars (2, 5, 10, 20 and 50). Select the last one, **GIWA Wallet**: 55 votes
+   (50 plus 5 bonus) for 10 `GTT`.
 3. Press **Pay with GIWA Wallet** and approve the requests in your wallet.
 4. The votes you bought are cast for that candidate, and the result page opens.
 
@@ -209,7 +210,8 @@ with a stablecoin from their own wallet, such as GIWA Wallet.
 `GTT` (GIWA Test Token) is a test token we deployed on GIWA Sepolia. It has no value
 and anyone can get it for free. In the demo it stands in for a real stablecoin, which
 is not available on GIWA yet. The demo sells one fixed
-wallet package: 10 votes for 2 `GTT`, the same number as its price in US dollars.
+wallet package: 55 votes (50 plus 5 bonus) for 10 `GTT`. It is the same package as
+the 10 dollar card package, so 1 `GTT` stands for 1 US dollar.
 
 - **The fan keeps control.** The fan signs the payment in their own wallet. The gateway
   sends it to the treasury in the same transaction and keeps nothing.
@@ -253,10 +255,10 @@ What is done and what is not:
 
 Payments made through the gateway on GIWA Sepolia:
 
-- Payment for the wallet package as it is sold now (2 `GTT` for 10 votes, 2026-11-30):
-  [`0xc005744a...e9e6f9`](https://sepolia-explorer.giwa.io/tx/0xc005744ad4c434f4434fc67c45e5bba614202d01d317e86292906f5c05e9e6f9)
+- Payment for the wallet package as it is sold now (10 `GTT` for 55 votes, 2026-11-30):
+  [`0x49c5c00f...6a1c5d`](https://sepolia-explorer.giwa.io/tx/0x49c5c00f5d6b777b734748d8fa56844250b1f7dfb9d956690bd85dcbac6a1c5d)
 - Payment made in the live app with MetaMask (40 `GTT` for a pack of 250 votes,
-  2026-11-30, before the wallet package was fixed at 10 votes). The three steps, in order:
+  2026-11-30, before the wallet package was fixed). The three steps, in order:
   [get test tokens](https://sepolia-explorer.giwa.io/tx/0x390e447716b80386809be0c4f9b00fca692ed290bd9155c0621263d7d649e081),
   [allow spending](https://sepolia-explorer.giwa.io/tx/0xe980bd9c50bcecd2a07f5eb27c3cd0907273ab9ea4bca1263c460bebfad4180d),
   [pay](https://sepolia-explorer.giwa.io/tx/0xd2231c9fcbc69c28cf92d7f0e90311fb515f3c387d21a5734305f723de30334f).

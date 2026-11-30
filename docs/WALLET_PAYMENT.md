@@ -118,7 +118,8 @@ Payments made on GIWA Sepolia:
 
 `GTT` (GIWA Test Token) is a test token that anyone can mint. It has no value. It stands
 in for a real stablecoin until one is available on GIWA. The demo sells one fixed
-wallet package: 10 votes for 2 `GTT`, the same number as its price in US dollars.
+wallet package: 55 votes (50 plus 5 bonus) for 10 `GTT`. It is the same package as
+the 10 dollar card package, so 1 `GTT` stands for 1 US dollar.
 
 ### What the wallet asks for in the demo
 
@@ -129,7 +130,7 @@ wallet package: 10 votes for 2 `GTT`, the same number as its price in US dollars
 | 3 | `purchase` on the gateway | Moves the price to the treasury and emits `Purchased` with the order reference | Never |
 
 A payment made with MetaMask in the live app on 2026-11-30 (40 `GTT` for 250 votes,
-before the wallet package was fixed at 10 votes):
+before the wallet package was fixed):
 [step 1](https://sepolia-explorer.giwa.io/tx/0x390e447716b80386809be0c4f9b00fca692ed290bd9155c0621263d7d649e081), [step 2](https://sepolia-explorer.giwa.io/tx/0xe980bd9c50bcecd2a07f5eb27c3cd0907273ab9ea4bca1263c460bebfad4180d), [step 3](https://sepolia-explorer.giwa.io/tx/0xd2231c9fcbc69c28cf92d7f0e90311fb515f3c387d21a5734305f723de30334f).
 
 ## What is left
