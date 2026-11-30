@@ -104,15 +104,16 @@ We keep a demo contest open for reviewers until 2026-12-31:
 
 **<https://mystarpick.io/VNDEMO>** (change the language with the button at the top right)
 
-1. Press **Sign In** and use the demo account listed in our application.
+1. Press **Sign In** and use one of the demo accounts listed in our application.
 2. Open any candidate and press **Vote**. Choose how many votes and press **Vote** again.
    You will see "Voting details have been safely stored on the blockchain."
 3. Press **View voting history** on the candidate page, or open **My Page** and then
    **Voting History**. Click the **TXID** of your vote.
 4. The GIWA explorer opens and shows your vote as a transaction.
 
-The demo account has plenty of votes for this contest. You can also make your own account with an email address. No phone check
-is needed, and a new account gets 3 free votes a day.
+Each demo account has 10 votes for this contest. If one has none left, use another
+one. You can also make your own account with an email address. No phone check is
+needed, and a new account gets 3 free votes a day.
 
 ### 5. Pay for votes with a wallet
 
