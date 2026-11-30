@@ -114,14 +114,20 @@ We keep a demo contest open for reviewers until 2026-12-31:
 The demo account has plenty of votes for this contest. You can also make your own account with an email address. No phone check
 is needed, and a new account gets 3 free votes a day.
 
-You can also pay for votes with a wallet on the testnet. Press **Vote** on a candidate
-page and then **Buy picks**. Choose a package, select the **GIWA Wallet** tile in the
-last cell, and press **Pay with GIWA Wallet**. You need a browser wallet such as
+### 5. Pay for votes with a wallet
+
+You can also buy votes with a wallet on the testnet. You need a browser wallet such as
 MetaMask and a little GIWA Sepolia test ETH for gas (see the
-[GIWA faucet](https://faucet.giwa.io/)). The test token (`GTT`) is given to you inside
-the flow, and no real money is used. After the payment is confirmed, the votes you
-bought are cast for that candidate automatically, together with any free votes the
-account has left. See [Wallet payment](#wallet-payment-votingrightsgateway).
+[GIWA faucet](https://faucet.giwa.io/)). No real money is used.
+
+1. Press **Vote** on a candidate page and then **Buy picks**.
+2. Choose a package and select the **GIWA Wallet** tile in the last cell. The price
+   changes to `GTT`.
+3. Press **Pay with GIWA Wallet** and approve the requests in your wallet.
+4. The votes you bought are cast for that candidate, and the result page opens.
+
+What `GTT` is and what your wallet asks you to approve is explained in
+[Wallet payment](#wallet-payment-votingrightsgateway).
 
 The demo contest holds sample data for product demos, so use a real contest
 ([step 3](#3-recount-a-real-contest)) when you compare site counts with chain counts.
@@ -193,12 +199,38 @@ git diff giwa-sepolia-v2 main -- src/
 Today fans buy extra votes by card. `VotingRightsGateway` adds a second way: a fan pays
 with a stablecoin from their own wallet, such as GIWA Wallet.
 
+`GTT` (GIWA Test Token) is a test token we deployed on GIWA Sepolia. It has no value
+and anyone can get it for free. In the demo it stands in for a real stablecoin, which
+is not available on GIWA yet. A package costs as many `GTT` as its price in US dollars:
+the 40 dollar package costs 40 `GTT`.
+
 - **The fan keeps control.** The fan signs the payment in their own wallet. The gateway
   sends it to the treasury in the same transaction and keeps nothing.
 - **One payment per order.** Each payment carries an order reference. The same
   reference cannot be paid twice, so nobody is charged or credited twice.
 - **Only approved tokens.** The owner keeps a list of accepted tokens.
 - **Emergency stop.** The owner can pause new payments.
+
+#### What happens when you pay
+
+Your wallet asks you to approve up to three transactions, in this order:
+
+| Step | Transaction | What it does | When it is skipped |
+| --- | --- | --- | --- |
+| 1 | Get test tokens (`mint`) | Puts 100 `GTT` in your wallet | When you already hold enough `GTT`. With a real stablecoin this step does not exist |
+| 2 | Allow spending (`approve`) | Lets the gateway take the exact price from your wallet, and no more | When you already allowed enough |
+| 3 | Pay (`purchase`) | Moves the price to the treasury and records which order was paid | Never |
+
+Then the service does the rest by itself:
+
+1. The page sends the transaction hash of step 3 to the service.
+2. The service reads that transaction from GIWA and checks that it went through our
+   gateway and that the token, the exact amount and the order reference match the order.
+3. Only then are the votes added to your account and cast for the candidate you chose.
+   That vote is recorded on GIWA like any other vote.
+
+With a real stablecoin a first payment needs two approvals (steps 2 and 3) and later
+payments can need only one.
 
 What is done and what is not:
 
@@ -208,14 +240,19 @@ What is done and what is not:
 | 13 tests for payment, duplicate orders, token list, pause and owner rights | Done |
 | Real payments on GIWA Sepolia (below) | Done |
 | Server check that turns a confirmed payment into votes | Live in the demo contest. It checks the token, the exact amount and the order reference before any vote is issued |
-| Wallet payment in the app | Live in the demo contest, on the testnet. It uses the standard browser wallet interface (EIP-1193) that wallets such as MetaMask provide. We ran it end to end with test keys on PC and mobile layouts |
+| Wallet payment in the app | Live in the demo contest, on the testnet. It uses the standard browser wallet interface (EIP-1193). Paid end to end with MetaMask on 2026-11-30 (below) |
 | GIWA Wallet app | Not released yet. It will connect through the same wallet standard, with no change to the contract |
 | Real stablecoin on GIWA mainnet | Not yet. The demo uses the test token `GTT`, which has no value |
 
 Payments made through the gateway on GIWA Sepolia:
 
-- Payment made in the live app (2 `GTT` for a pack of 10 votes, 2026-11-26). The votes
-  were issued and cast right after it:
+- Payment made in the live app with MetaMask (40 `GTT` for a pack of 250 votes,
+  2026-11-30). The three steps, in order:
+  [get test tokens](https://sepolia-explorer.giwa.io/tx/0x390e447716b80386809be0c4f9b00fca692ed290bd9155c0621263d7d649e081),
+  [allow spending](https://sepolia-explorer.giwa.io/tx/0xe980bd9c50bcecd2a07f5eb27c3cd0907273ab9ea4bca1263c460bebfad4180d),
+  [pay](https://sepolia-explorer.giwa.io/tx/0xd2231c9fcbc69c28cf92d7f0e90311fb515f3c387d21a5734305f723de30334f).
+  The service confirmed the payment one second later, added the votes and cast them.
+- Earlier payment made in the live app (2 `GTT` for a pack of 10 votes, 2026-11-26):
   [`0xde9bba16...245f30`](https://sepolia-explorer.giwa.io/tx/0xde9bba162274156d2b72b0dc9b69a13e9617de0630e9994b8ef5f1204c245f30)
 - Token payment (100 `GTT`, a test token):
   [`0xc4ef825e...c1f63b`](https://sepolia-explorer.giwa.io/tx/0xc4ef825e432d6d806b6af7ed7554b52de15a619e76dacd7efe4a0fed59c1f63b)

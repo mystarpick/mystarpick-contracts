@@ -102,7 +102,7 @@ On GIWA Sepolia (chain id 91342):
 | Test payment token (`GTT`) | [`0x307eFc47664f47d68C6D5867D99c30bb032d2E79`](https://sepolia-explorer.giwa.io/address/0x307eFc47664f47d68C6D5867D99c30bb032d2E79) | Deployed, source verified |
 | Contract tests | This repository | 13 tests passing |
 | Server check of a payment | MyStarPick service | Live in the demo contest. Checks the gateway, the order reference, the token and the exact amount |
-| Wallet payment in the app | [Demo contest](https://mystarpick.io/VNDEMO) | Live on the testnet. It uses the standard browser wallet interface (EIP-1193) that wallets such as MetaMask provide |
+| Wallet payment in the app | [Demo contest](https://mystarpick.io/VNDEMO) | Live on the testnet. It uses the standard browser wallet interface (EIP-1193). Paid end to end with MetaMask |
 
 Payments made on GIWA Sepolia:
 
@@ -116,8 +116,20 @@ Payments made on GIWA Sepolia:
   `NativePurchased`:
   [`0x72acd538...25fc90`](https://sepolia-explorer.giwa.io/tx/0x72acd53839d33a1856d893f7039e3fd0f1574d42bc931403b30af2422225fc90)
 
-`GTT` is a test token that anyone can mint. It has no value. It stands in for a real
-stablecoin until one is available on GIWA.
+`GTT` (GIWA Test Token) is a test token that anyone can mint. It has no value. It stands
+in for a real stablecoin until one is available on GIWA. In the demo a package costs as
+many `GTT` as its price in US dollars.
+
+### What the wallet asks for in the demo
+
+| Step | Transaction | What it does | When it is skipped |
+| --- | --- | --- | --- |
+| 1 | `mint` on the test token | Puts 100 `GTT` in the fan's wallet | When the wallet already holds enough. With a real stablecoin this step does not exist |
+| 2 | `approve` on the test token | Lets the gateway take the exact price, and no more | When the allowance is already enough |
+| 3 | `purchase` on the gateway | Moves the price to the treasury and emits `Purchased` with the order reference | Never |
+
+A payment made with MetaMask in the live app on 2026-11-30 (40 `GTT` for 250 votes):
+[step 1](https://sepolia-explorer.giwa.io/tx/0x390e447716b80386809be0c4f9b00fca692ed290bd9155c0621263d7d649e081), [step 2](https://sepolia-explorer.giwa.io/tx/0xe980bd9c50bcecd2a07f5eb27c3cd0907273ab9ea4bca1263c460bebfad4180d), [step 3](https://sepolia-explorer.giwa.io/tx/0xd2231c9fcbc69c28cf92d7f0e90311fb515f3c387d21a5734305f723de30334f).
 
 ## What is left
 
